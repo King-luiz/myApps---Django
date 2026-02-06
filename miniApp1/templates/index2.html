@@ -128,9 +128,46 @@
             line-height: 1.6;
         }
 
+            a {
+                color: #2196F3;
+                text-decoration: none;
+            }   
+            a:hover {
+                text-decoration: underline;
+            }
+
+            nav {
+                text-align: left;
+                margin-bottom: 20px;
+
+            }
+            nav a {
+                margin-left: 15px;
+                color: #2196F3;
+                text-decoration: none;
+                font-weight: bold;
+            }
+            nav a:hover {
+                text-decoration: underline;
+            }
+            
+
+
     </style>
 </head>
 <body>
+    <header>
+        <h1>Django Models Demonstration</h1>
+
+<div class="nav">
+        {% if user.is_authenticated %}
+        <li><a href="logout">Logout</a></li>
+        {% else %}
+        <li><a href="login">Login</a></li>
+        <li><a href="register">Register</a></li>
+        {% endif %}
+</div>
+    </header>
     <div class="container">
         {% if user.is_authenticated %}
         <h2> Welcome, {{user.username}} to this website,happy leaning</h2>

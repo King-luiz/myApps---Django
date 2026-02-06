@@ -120,6 +120,17 @@ def login(request):
             return redirect('login')
     else:
         return render(request, 'login.html')
+    
 def logout(request):
+    
     auth.logout(request)
+    
     return redirect('index2')    
+
+def post(request, pk):
+    # post = Feature.objects.get(id=pk)
+    return render(request, 'post.html', {'pk': pk})
+
+def counter2(request):
+    posts =[1,2,3,4,5,6,7,8,9,10,'tim','luiz','digi']
+    return render(request, 'counter2.html', {'posts': posts})
