@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini App 1</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'styles.css' %}">
+
+
+</head>
+<body>
+    <h1>Welcome to Mini App 1</h1>
+    <p>This is the index page of Mini App 1.</p>
+
+
+    <!-- Additional content can be added here -->
+
+    <h2>welcoming message</h2>
+
+    <li>Welcome {{name}} 
+        <ul>Age: {{age}}</ul>
+        <ul>Nationality: {{nationality}}</ul>
+    </li>
+
+
+    <form method="POST" action="counter">
+        {% csrf_token %}
+        <label for="word">Enter word to count:</label>
+        <textarea name="text" cols="40" rows="10"></textarea>
+        <br>
+        <input type="submit" value="Submit">    
+    </form>    
+
+
+
+
+
+
+
+</body>
+</html>
